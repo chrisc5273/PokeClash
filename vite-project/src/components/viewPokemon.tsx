@@ -83,47 +83,50 @@ function ViewPokemon() {
   };
 
   return (
-    <div>
-      <h1>Pokémon Grid</h1>
+    <>
+      <button onClick={() => navigate('/MainMenu')}>Back</button>
+      <div>
+        <h1>Pokémon Grid</h1>
 
-      {loading ? (
-        <p>Loading...</p>
-      ) : (
-        <div className="pokemons">
-          {pokemonList.map((pokemon) => (
-            <div
-              key={pokemon.name}
-              className="pokemonCard"
-              onClick={() => handleCardClick(pokemon.name)}
-            >
-              <h3>{pokemon.name}</h3>
-              {pokemon.sprite ? (
-                <img
-                  src={pokemon.sprite}
-                  alt={pokemon.name}
-                  loading="lazy"
-                  style={{ objectFit: 'contain', height: "130px"}}
-                />
-              ) : (
-                <p>Image not available</p>
-              )}
-            </div>
-          ))}
+        {loading ? (
+          <p>Loading...</p>
+        ) : (
+          <div className="pokemons">
+            {pokemonList.map((pokemon) => (
+              <div
+                key={pokemon.name}
+                className="pokemonCard"
+                onClick={() => handleCardClick(pokemon.name)}
+              >
+                <h3>{pokemon.name}</h3>
+                {pokemon.sprite ? (
+                  <img
+                    src={pokemon.sprite}
+                    alt={pokemon.name}
+                    loading="lazy"
+                    style={{ objectFit: 'contain', height: "130px" }}
+                  />
+                ) : (
+                  <p>Image not available</p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="navigation">
+          <button onClick={handlePrev} disabled={startIndex === 0}>
+            Previous
+          </button>
+          <button
+            onClick={handleNext}
+            disabled={startIndex + POKEMON_PER_PAGE >= pokemonCount}
+          >
+            Next
+          </button>
         </div>
-      )}
-
-      <div className="navigation">
-        <button onClick={handlePrev} disabled={startIndex === 0}>
-          Previous
-        </button>
-        <button
-          onClick={handleNext}
-          disabled={startIndex + POKEMON_PER_PAGE >= pokemonCount}
-        >
-          Next
-        </button>
       </div>
-    </div>
+    </>
   );
 }
 

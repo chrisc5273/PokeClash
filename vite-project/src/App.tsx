@@ -5,6 +5,7 @@ import UserNameForm from './components/UserNameForm'
 import MainMenu from './components/mainMenu'
 import ViewPokemon from './components/viewPokemon'
 import PokemonCard from './components/PokemonCard'
+import Battle from './components/Battle'
 
 function App() {
   const [userName, setUsername] = useState('');
@@ -17,6 +18,7 @@ function App() {
             <Route path='/MainMenu' element={<MainMenu userName = {userName}/>}></Route>
             <Route path='/view-pokemon' element={<ViewPokemon/>}></Route>
             <Route path = '/view-pokemon/:name' element={<PokemonCard/>}></Route>
+            <Route path = '/Battle' element={<Battle/>}></Route>
           </Routes>
           </Router>        
       </div>

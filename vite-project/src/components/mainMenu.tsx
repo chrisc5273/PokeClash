@@ -12,7 +12,7 @@ function mainMenu({userName}: Props) {
             <h1>PokeClash</h1>
             <h2>Welcome {userName}!</h2>
             <button onClick = { () => navigate('/view-pokemon')}>View Pokemon</button>
-            <button>Battle</button>
+            <button onClick={ () => navigate('/Battle')}>Battle</button>
         </>
     )
 }
