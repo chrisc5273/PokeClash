@@ -1,10 +1,58 @@
 // src/components/PokemonCard.tsx
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { usePokemonInfo } from "../hooks/usePokemonInfo";
 import { useAbilityDetails } from "../hooks/useAbility";
-
+import ChatbotIcon from './ChatbotIcon'
+import ChatForm from "./ChatForm";
+import ChatMessage from "./ChatMessage";
+import { useRef } from "react";
+import { useEffect } from "react";
 function PokemonCard() {
+  // after
+  type ChatMsg = { role: 'user' | 'assistant' | 'model'; text: string };
+  const [chatHistory, setChatHistory] = useState<ChatMsg[]>([]);
+  const [showChatbot, setShowChatbot] = useState(false);
+  const chatBodyRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to bottom on new message
+  useEffect(() => {
+    chatBodyRef.current?.scrollTo({ top: chatBodyRef.current.scrollHeight, behavior: 'smooth' });
+  }, [chatHistory]);
+
+  // Update history by removing "Thinking" and adding the bot response
+  const updateHistory = (botResponse: string, isError = false) => {
+    setChatHistory(prev => [...prev.filter(msg => msg.text !== 'Thinking'), { role: 'assistant', text: isError ? `Error: ${botResponse}` : botResponse }]);
+  }
+  type ApiPart = { text: string };
+  type ApiContent = { role: 'user' | 'model'; parts: ApiPart[] };
+
+  const generateBotResponse = async (history: ChatMsg[]) => {
+    const contents: ApiContent[] = history.map(({ role, text }) => ({
+      // If you store "assistant", convert to the API's "model"
+      role: role === 'assistant' ? 'model' : (role as 'user' | 'model'),
+      parts: [{ text }],
+    }));
+
+    const requestOptions: RequestInit = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents }),  // <-- send the new array
+    };
+    
+    try{
+      const response = await fetch(import.meta.env.VITE_API_URL, requestOptions);
+      const data = await response.json();
+      console.log("API response data:", data);
+      // Extract the text from the first part of the first candidate and clean it up
+      const apiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text.replace(/\*\*(.*?)\*\*/g, "$1") || "Sorry, I couldn't generate a response.";
+      updateHistory(apiResponseText);
+    }catch(err: unknown){
+        const msg = err instanceof Error ? err.message : String(err);
+    updateHistory(msg, true); // ✅ now type-safe
+    }
+  };
+
   const { name } = useParams<{ name: string }>();
   const navigate = useNavigate();
 
@@ -49,18 +97,7 @@ function PokemonCard() {
         }}
         aria-pressed={flipped}
       >
-        {/* Back to list */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate("/view-pokemon");
-          }}
-          onMouseDown={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-        >
-          back to list
-        </button>
+
 
         <div className="card3d-inner">
           {/* FRONT */}
@@ -311,6 +348,50 @@ function PokemonCard() {
           </div>
         </div>
       )}
+      {/* Back to list */}
+      <div>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate("/view-pokemon");
+          }}
+          onMouseDown={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+        >
+          back to list
+        </button>
+      </div>
+      <div className= {`container ${showChatbot ? 'show-chat' : ''}` } >
+        <button onClick = {() => setShowChatbot(prev => !prev)} id = "chatbot-toggler">
+          <span className="material-symbols-rounded">C</span>
+          <span className="material-symbols-rounded">close</span>
+        </button>
+        <div className="chatbot-popup">
+          <div className="chat-header">
+            <div className="header-info">
+              <ChatbotIcon />
+              <h2 className="logo-text">Chatbot</h2>
+            </div>
+            <button onClick = {() => setShowChatbot(prev => !prev)} className="material-symbols-rounded" aria-label="Collapse">▾</button>
+          </div>
+
+          <div ref = {chatBodyRef} className="chat-body">
+            <div className="message bot-message">
+              <ChatbotIcon />
+              <p className="message-text">Hey there 👋\nHow can I help you today?</p>
+            </div>
+            {chatHistory.map((chat, index) => (
+              <ChatMessage key={index} chat={chat} />
+            ))}
+
+          </div>
+
+          <div className="chat-footer">
+            <ChatForm chatHistory={chatHistory} setChatHistory={setChatHistory} generateBotResponse={generateBotResponse} />
+          </div>
+        </div>
+      </div>
     </>
   );
 }

@@ -4,15 +4,20 @@ type Props = {
     userName: string;
 };
 
-function mainMenu({userName}: Props) {
+function mainMenu({ userName }: Props) {
     const navigate = useNavigate();
 
     return (
         <>
-            <h1>PokeClash</h1>
-            <h2>Welcome {userName}!</h2>
-            <button onClick = { () => navigate('/view-pokemon')}>View Pokemon</button>
-            <button onClick={ () => navigate('/Battle')}>Battle</button>
+
+            <header><h1>PokeClash</h1></header>
+                 <h2>Welcome {userName}!</h2>
+            <div className="mainMenuContainer">
+                <button onClick={() => navigate('/view-pokemon')} className="menuButton">View Pokemon</button>
+                <button onClick={() => navigate('/Battle')} className="menuButton">Battle</button>
+            </div>
+
+
         </>
     )
 }

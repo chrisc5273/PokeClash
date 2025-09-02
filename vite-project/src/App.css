@@ -5,24 +5,70 @@
   text-align: center;
 }
 
+body {
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  background: #151414;
+  color: #fff;
+  z-index: 1000;
+}
+
+.mainMenuContainer {
+  display: flex;
+  align-items: center;
+  margin-top: 80px;
+  flex-direction: column;
+  border: double black 10px;
+  box-shadow: 10px 20px 30px 10px rgba(0, 0, 0, 0.3);
+  justify-content: center;
+  height: 200px;
+  max-width: 1280px;
+}
+
+.menuButton {
+  border: none;
+  background: transparent;
+  text-decoration: underline;
+  font: italic bold 18px Verdana, Geneva, Tahoma, sans-serif;
+
+}
+
+.menuButton:hover {
+  color: red;
+  cursor: pointer;
+}
+
 .userText {
   color: black;
   width: 30vh;
   text-align: center;
   height: 4vh;
-  font-size: 24px;
-  border-radius: 40px;
+  font-size: 18px;
+  border-radius: 15px;
 }
 
 .userNameForm {
-  width: 40vh;
-  height: 40vh;
-  background-color: bisque;
+  box-shadow: -3px 10px 20px 10px rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  height: 300px;
+  width: 300px;
   display: flex;
-  justify-content: center;
+  justify-content: space-around;
   flex-direction: column;
   align-items: center;
-  border-radius: 40px;
+  background: white;
 }
 
 /*This is the container for the viewPokemon component that holds all the pokemon and their stats*/
@@ -56,9 +102,9 @@
   background-size: contain;
   width: 400px;
   padding: 2rem;
-  height: 90vh;
   border-radius: 10px;
   /* allow corners to overflow */
+  height: 80vh;
   z-index: 1;
 }
 
@@ -120,14 +166,15 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   color: white;
-  background-color:hsl(39, 95%, 68%);
-  width:auto ;
+  background-color: hsl(39, 95%, 68%);
+  width: auto;
+  max-height: 200px;
   border: 2px solid white;
   border-radius: 10px;
-  padding: 2rem;
   text-align: left;
+  padding: 10px;
   font-size: 16px;
-
+  margin-bottom: 1rem;
   /* keep both columns aligned at the top */
 }
 
@@ -176,31 +223,36 @@
 }
 
 /**change the class name below later*/
-button {
+.submit {
   padding: 0.5rem 1rem;
   border-radius: 8px;
-  background-color: #ffcc00;
+  background-color: #ff5b5b;
   border: none;
   cursor: pointer;
   font-weight: bold;
   margin-bottom: 1rem;
 }
 
-button:hover {
-  background-color: #ffaa00;
+.submit:hover {
+  background-color: #ff7373;
 }
+
 /* 3D flip shell */
 .card3d {
   display: inline-block;
   perspective: 1200px;
 }
+
 .card3d-inner {
   position: relative;
-  width: 400px;    /* match .pokemonDetailCard width */
-  height: 90vh;    /* match .pokemonDetailCard height */
+  width: 400px;
+  /* match .pokemonDetailCard width */
+  height: 90vh;
+  /* match .pokemonDetailCard height */
   transform-style: preserve-3d;
   transition: transform 600ms ease;
 }
+
 .card3d.flipped .card3d-inner {
   transform: rotateY(180deg);
 }
@@ -212,15 +264,17 @@ button:hover {
   border-radius: 10px;
   backface-visibility: hidden;
 }
-.card3d-face.front { }
+
+.card3d-face.front {}
+
 .card3d-face.back {
   transform: rotateY(180deg);
 }
 
 /* Back face styling */
 .cardBack {
-  background: linear-gradient(180deg, rgba(30,30,35,0.95), rgba(20,20,24,0.95));
-  border: 1px solid rgba(255,255,255,0.2);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.95), rgba(20, 20, 24, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
   border-radius: 10px;
   padding: 2rem;
@@ -230,15 +284,485 @@ button:hover {
   flex-direction: column;
   justify-content: flex-start;
 }
+
 .backGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 16px;
 }
+
 .backGrid h4 {
   margin: 0 0 6px;
   text-decoration: underline;
 }
+
 .backGrid p {
   margin: 0;
+}
+
+/* CSS for battle component */
+/* layout */
+.battleRoot {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+
+.battleSide {
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  background: #fc1010;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.battleCenterCol {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.battleToolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.turnLabel {
+  font-weight: 700;
+}
+
+.winnerText {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a7;
+}
+
+/* moves */
+.movesRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.moveBtn {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: left;
+}
+
+.moveTitle {
+  font-weight: 700;
+}
+
+.moveMeta {
+  font-size: 12px;
+}
+
+.moveInflict {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* battle log */
+.battleLog {
+  height: 220px;
+  overflow: auto;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 8px;
+  background: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* side panel */
+.sideHeader {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sprite {
+  width: 112px;
+  height: 112px;
+  image-rendering: pixelated;
+}
+
+.monName {
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.typeRow {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.typePill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef;
+  border: 1px solid #dde;
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+.kvRow {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #333;
+}
+
+/* abilities */
+.abilitiesSection {
+  margin-top: 6px;
+}
+
+.abilitiesTitle {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.abilitiesRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.abilityChip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f6f6ff;
+  border: 1px solid #dcdcff;
+  cursor: pointer;
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+/* matchups */
+.matchupsText {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* HP bar */
+.hpBar {
+  width: 220px;
+  height: 14px;
+  background: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.hpBar--status {
+  /* subtle outline when statused */
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.25),
+    0 0 0 4px rgba(255, 0, 0, 0.2);
+}
+
+.hpFill {
+  height: 100%;
+  width: var(--hpPct, 100%);
+  transition: width 250ms;
+}
+
+.hpFill--green {
+  background: #2ecc71;
+}
+
+.hpFill--yellow {
+  background: #f1c40f;
+}
+
+.hpFill--red {
+  background: #e74c3c;
+}
+
+/* modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  width: 520px;
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 16px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalTitle {
+  margin: 0;
+  text-transform: capitalize;
+}
+
+/* ability modal body */
+.abilityFlavor {
+  margin-top: 8px;
+}
+
+.abilityShortEffect {
+  font-style: italic;
+}
+
+/* utilities */
+.pad16 {
+  padding: 16px;
+}
+
+.mt8 {
+  margin-top: 8px;
+}
+
+.errorText {
+  color: crimson;
+}
+/* Container (optional, just centers the card on the page) */
+.container{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: none;
+}
+.chat-body .message.error .message-text{
+  color: red;
+}
+#chatbot-toggler{
+  position: fixed;
+  bottom: 30px;
+  right: 35px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #6c49ff;
+  color: #fff;
+  border: none;
+  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  z-index: 100; /* above chatbot */
+  transition: all .2s ease;
+}
+#chatbot-toggler span{
+  position: absolute;
+  color: wheat;
+}
+/* Card */
+.chatbot-popup{
+position: absolute;
+  width: 420px;
+  border-radius: 16px;
+  opacity: 0;
+  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  background: #fff;
+  transform-origin:bottom right ;
+  transition: all .1s ease;
+  overflow: hidden; /* ensure header/footer corners look clean */
+}
+.container.show-chat .chatbot-popup{
+  opacity: 1;
+  transition: opacity .3s ease;
+  animation: slideInUp .4s ease;
+  pointer-events: auto;
+}
+.container.show-chat #chatbot-toggler{
+  transform: rotate(90deg);
+}
+#chatbot-toggler span:last-child,
+.container.show-chat #chatbot-toggler span:first-child{
+  opacity: 0;
+}
+.container.show-chat #chatbot-toggler span:last-child{
+  opacity: 1;
+}
+/* Header */
+.chatbot-popup .chat-header{
+  background: #6c49ff;            /* purple like your screenshot */
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-header .header-info{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-info svg{
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  fill: #fff;
+  flex-shrink: 0;
+}
+.header-info .logo-text{
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+.chat-header button{
+  background: transparent;
+  border: none;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.chat-header button:hover{
+  background-color: rgba(255,255,255,.18);
+}
+
+/* Body (scrollable area) */
+.chat-body{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px;
+  height: 460px;
+  overflow-y: auto;
+  margin-bottom: 82px; /* space for absolute footer */
+  background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #DDD3F9 transparent; 
+}
+
+/* Each row */
+.chat-body .message{
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Bot (left) */
+.chat-body .bot-message svg{
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #6c49ff;
+  fill: #fff;
+  flex-shrink: 0;
+}
+.chat-body .message .message-text{
+  padding: 10px 14px;
+  max-width: 75%;
+  white-space: pre-line;
+  line-height: 1.35;
+  font-size: .95rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04);
+}
+.chat-body .bot-message .message-text{
+  background: #f0ecff;              /* pale purple bubble */
+  color: #2b2358;
+  border-radius: 12px 12px 12px 4px; /* small tail on the LEFT */
+}
+
+/* User (right) */
+.chat-body .user-message{
+  justify-content: flex-end;         /* push bubble to the right */
+}
+.chat-body .user-message svg{
+  display: none;                     /* screenshot has no user avatar */
+}
+.chat-body .user-message .message-text{
+  background: #6c49ff;               /* solid purple bubble */
+  color: #fff;
+  margin-left: auto;                 /* keep it right-aligned */
+  border-radius: 12px 12px 4px 12px; /* small tail on the RIGHT */
+}
+
+/* Footer */
+.chat-footer{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+.chat-footer .chat-form{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #e6e6ef;
+  border-radius: 999px;
+  padding: 6px 6px 6px 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.06);
+}
+.chat-footer .chat-form:focus-within{
+  border-color: #6c49ff;
+  box-shadow: 0 0 0 3px rgba(108,73,255,.15);
+}
+.chat-form .message-input{
+  flex: 1;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 10px;
+  font-size: .95rem;
+}
+.chat-form button{
+  height: 36px;
+  width: 36px;
+  border: none;
+  outline: none;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6c49ff;
+  color: #fff;
+  transition: .2s ease;
+}
+.chat-form button:hover{
+  background: #785aff;
+}
+
+/* Nice scrollbar for chat */
+.chat-body::-webkit-scrollbar{ width: 8px; }
+.chat-body::-webkit-scrollbar-thumb{
+  background: #e4e1ff;
+  border-radius: 10px;
 }

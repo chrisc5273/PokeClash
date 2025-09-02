@@ -23,7 +23,7 @@ function UserNameForm({ onSubmit }: Props) {
   return (
     <>
       <form onSubmit={handleSubmit} className="userNameForm">
-        <h2>Create a Username</h2>
+        <h2 >Create a Username</h2>
         <input
           type="text"
           placeholder="Enter your Username"
@@ -31,7 +31,7 @@ function UserNameForm({ onSubmit }: Props) {
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
         />
-        <button type="submit">Submit</button>
+        <button type="submit" className = "submit">Submit</button>
       </form>
     </>
   );
