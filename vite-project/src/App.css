@@ -14,10 +14,10 @@ header {
   top: 0;
   left: 0;
   right: 0;
-  height: var(--header-h);
+  height: fit-content;
   display: flex;
   justify-content: center;
-  padding: 0 16px;
+
   background: #151414;
   color: #fff;
   z-index: 1000;
@@ -25,22 +25,29 @@ header {
 
 .mainMenuContainer {
   display: flex;
-  align-items: center;
-  margin-top: 80px;
+  height: 350px;
   flex-direction: column;
-  border: double black 10px;
-  box-shadow: 10px 20px 30px 10px rgba(0, 0, 0, 0.3);
-  justify-content: center;
-  height: 200px;
-  max-width: 1280px;
-}
-
-.menuButton {
-  border: none;
+  align-items: center;
+  width: 300px;
+  gap: 40px;
   background: transparent;
-  text-decoration: underline;
-  font: italic bold 18px Verdana, Geneva, Tahoma, sans-serif;
+  border: solid 5px rgb(0, 0, 0);
+  border-radius: 15px;
+  box-shadow: -3px 10px 20px 10px rgba(0, 0, 0, 0.3);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 
+}
+.mainMenuContainer h3{
+  background: black;
+  width: 100%;
+  height: 50px;
+  margin: 0 0 15px 0;
+  padding-top:10px;
+}
+.menuButton {
+  width: 150px;
+  height: 45px;
+  background-color: rgb(8, 7, 6);
 }
 
 .menuButton:hover {
@@ -49,9 +56,10 @@ header {
 }
 
 .userText {
-  color: black;
+  color: rgb(252, 251, 251);
   width: 30vh;
   text-align: center;
+
   height: 4vh;
   font-size: 18px;
   border-radius: 15px;
@@ -68,7 +76,7 @@ header {
   justify-content: space-around;
   flex-direction: column;
   align-items: center;
-  background: white;
+  background: rgb(0, 0, 0);
 }
 
 /*This is the container for the viewPokemon component that holds all the pokemon and their stats*/
@@ -152,11 +160,11 @@ header {
   justify-content: center;
   width: 300px;
   height: 200px;
-  /* Keep this size */
+ 
   border-radius: 5px;
   margin: 25px auto 20px auto;
   overflow: visible;
-  /* Allow image to go outside */
+
 }
 
 
@@ -175,7 +183,7 @@ header {
   padding: 10px;
   font-size: 16px;
   margin-bottom: 1rem;
-  /* keep both columns aligned at the top */
+
 }
 
 .abilities {
@@ -237,7 +245,7 @@ header {
   background-color: #ff7373;
 }
 
-/* 3D flip shell */
+/* 3D flip */
 .card3d {
   display: inline-block;
   perspective: 1200px;
@@ -300,268 +308,184 @@ header {
   margin: 0;
 }
 
-/* CSS for battle component */
-/* layout */
-.battleRoot {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
-  gap: 16px;
-  padding: 16px;
-  align-items: start;
+
+
+/* Minimal Arena Layout */
+:root{
+  --text:#fff;
+  --dim:#d9dbe8;
+  --panel: rgba(22,22,30,.7);
+  --stroke: rgba(255,255,255,.18);
+  --shadow: 0 18px 40px rgba(0,0,0,.35);
+  --green:#4ade80; --yellow:#facc15; --red:#fb7185;
+}
+.arenaRoot{
+  overflow: visible;             
+  padding-top: 72px;             
+  min-height: calc(100vh - 72px);
 }
 
-.battleSide {
-  border: 1px solid #ddd;
+/* HUD (top corners) */
+.hud{
+  position: fixed;
+  top: 14px;
+  width: min(360px, 42vw);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  z-index: 7;
+}
+.hudLeft{ left: 14px; }
+.hudRight{ right: 14px; text-align: right; }
+.hudName{
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+
+/* HP Bar styling */
+.hpBar{ width: 100%; height: 14px; background:#121422; border-radius:999px; overflow:hidden; border:1px solid var(--stroke); }
+.hpBar--status{ box-shadow: 0 0 0 2px rgba(255,255,255,.25), 0 0 22px rgba(255,255,255,.25); }
+.hpFill{ height:100%; width:var(--hpPct,100%); transition: width .25s ease; background: linear-gradient(90deg,var(--green),#22c55e 40%,#16a34a 80%); }
+.hpFill--yellow{ background: linear-gradient(90deg,var(--yellow),#eab308 40%,#ca8a04 80%); }
+.hpFill--red{ background: linear-gradient(90deg,var(--red),#ef4444 40%,#dc2626 80%); }
+
+/* Stage (sprites at bottom facing each other) */
+.spriteStage{
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 180px;           
+  height: clamp(220px, 40vh, 420px);
+  pointer-events: none;
+  z-index: 2;
+}
+.stageSprite{
+  position: absolute;
+  bottom: 0;
+  display: block;
+  pointer-events: none;
+  width: clamp(140px, 18vw, 260px);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.5));
+}
+.stageSprite.left{ left: 8%; transform: scaleX(1); }
+.stageSprite.right{ right: 8%; transform: scaleX(-1); } 
+
+/* Log (compact, above command bar) */
+.battleLog.minimal{
+  position: fixed;
+  left: 50%; transform: translateX(-50%);
+  bottom: 540px;                        
+  width: 400px;
+  height: 140px;                        
+  overflow: auto;
+  background: #0b0e18;               
+  color: #e6f1ff;                      
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+  z-index: 6;                           /* over sprites & command bar */
+}
+.battleLog.minimal > div + div{
+  border-top: 1px dotted rgba(255,255,255,.06);
+  margin-top: 4px; padding-top: 4px;
+}
+
+/* Command bar (bottom center) */
+.commandBar{
+  position: fixed;
+  z-index: 5;
+  left: 50%; transform: translateX(-50%);
+  bottom: 16px;
+  width:300px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
   border-radius: 16px;
   padding: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  background: #fc1010;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-}
-
-.battleCenterCol {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.battleToolbar {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.turnLabel {
-  font-weight: 700;
-}
-
-.winnerText {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0a7;
-}
-
-/* moves */
-.movesRow {
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
-
-.moveBtn {
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid #ddd;
-  background: #fafafa;
-  cursor: pointer;
-  text-align: left;
-}
-
-.moveTitle {
-  font-weight: 700;
-}
-
-.moveMeta {
-  font-size: 12px;
-}
-
-.moveInflict {
-  font-size: 11px;
-  opacity: 0.8;
-}
-
-/* battle log */
-.battleLog {
-  height: 220px;
-  overflow: auto;
-  border: 1px solid #eee;
-  border-radius: 12px;
-  padding: 8px;
-  background: #fff;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-/* side panel */
-.sideHeader {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.sprite {
-  width: 112px;
-  height: 112px;
-  image-rendering: pixelated;
-}
-
-.monName {
+.turnBadge{
+  justify-self: center;
   font-weight: 800;
-  font-size: 18px;
-  text-transform: capitalize;
-}
-
-.typeRow {
-  display: flex;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.typePill {
-  padding: 2px 8px;
+  background: #ffe27a;
+  color: #1d1500;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: #eef;
-  border: 1px solid #dde;
-  text-transform: capitalize;
-  font-size: 12px;
 }
-
-.kvRow {
-  margin-top: 6px;
-  font-size: 12px;
-  color: #333;
+.movesSimple{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); /* auto-wrap */
+  gap: 8px 10px;
+  justify-items: stretch;
 }
-
-/* abilities */
-.abilitiesSection {
-  margin-top: 6px;
-}
-
-.abilitiesTitle {
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.abilitiesRow {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.abilityChip {
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: #f6f6ff;
-  border: 1px solid #dcdcff;
+.cmdBtn{
+  padding: 8px 10px;          /* smaller */
+  border-radius: 999px;       /* pill shape */
+  border: 1px solid #ffffff22;
+  background: #23263a;
+  color: var(--text);
   cursor: pointer;
-  text-transform: capitalize;
-  font-size: 12px;
+  text-align: center;         /* center label */
+  font-weight: 800;
+  line-height: 1;
+  transition: filter .15s ease, transform .08s ease;
+}
+.cmdBtn:hover{ filter: brightness(1.08); }
+.cmdBtn:active{ transform: translateY(1px); }
+
+/* show just the name; hide extra metadata without TS changes */
+.cmdTitle{ margin: 0; font-size: 13px; text-transform: none; }
+.cmdMeta{ display: none; }
+.randomBtn{
+  justify-self: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ffffff26;
+  background: #1c1f33;
+  color: var(--text);
+  cursor: pointer;
 }
 
-/* matchups */
-.matchupsText {
-  margin-top: 8px;
-  font-size: 12px;
-  opacity: 0.9;
+/* Utilities */
+.pad16{ padding:16px; }
+.mt8{ margin-top:8px; }
+.errorText{ color:#ff5c5c; }
+
+/* Responsive */
+@media (max-width: 900px){
+  .hud{ width: min(300px, 48vw); }
+  .movesSimple{ grid-template-columns: 1fr; }
+  .spriteStage{ bottom: 190px; }
 }
 
-/* HP bar */
-.hpBar {
-  width: 220px;
-  height: 14px;
-  background: #eee;
-  border-radius: 999px;
-  overflow: hidden;
-  box-shadow: none;
-}
-
-.hpBar--status {
-  /* subtle outline when statused */
-  box-shadow:
-    0 0 0 2px rgba(0, 0, 0, 0.25),
-    0 0 0 4px rgba(255, 0, 0, 0.2);
-}
-
-.hpFill {
-  height: 100%;
-  width: var(--hpPct, 100%);
-  transition: width 250ms;
-}
-
-.hpFill--green {
-  background: #2ecc71;
-}
-
-.hpFill--yellow {
-  background: #f1c40f;
-}
-
-.hpFill--red {
-  background: #e74c3c;
-}
-
-/* modal */
-.modalBackdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 50;
-}
-
-.modal {
-  width: 520px;
-  max-width: 90vw;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  padding: 16px;
-}
-
-.modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modalTitle {
-  margin: 0;
-  text-transform: capitalize;
-}
-
-/* ability modal body */
-.abilityFlavor {
-  margin-top: 8px;
-}
-
-.abilityShortEffect {
-  font-style: italic;
-}
-
-/* utilities */
-.pad16 {
-  padding: 16px;
-}
-
-.mt8 {
-  margin-top: 8px;
-}
-
-.errorText {
-  color: crimson;
-}
 /* Container (optional, just centers the card on the page) */
 .container{
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: none;
+  position: fixed;
+  top: 96px;                  /* below your fixed site header */
+  right: 24px;
+  width: 420px;               /* sidebar width */
+  z-index: 1100;
+  pointer-events: auto;       /* so clicks pass through when hidden */
 }
+.container .chatbot-popup{ pointer-events: auto; }
 .chat-body .message.error .message-text{
   color: red;
 }
 #chatbot-toggler{
   position: fixed;
-  bottom: 30px;
-  right: 35px;
+  right: 24px;
+  bottom: 24px;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -572,9 +496,7 @@ header {
   cursor: pointer;
   display: grid;
   place-items: center;
-  font-size: 1.8rem;
-  z-index: 100; /* above chatbot */
-  transition: all .2s ease;
+  z-index: 1200;
 }
 #chatbot-toggler span{
   position: absolute;
@@ -582,24 +504,28 @@ header {
 }
 /* Card */
 .chatbot-popup{
-position: absolute;
-  width: 420px;
-  border-radius: 16px;
-  opacity: 0;
-  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  position: relative;
+  width: 100%;
+  /* fixed, responsive height so it never grows into the page */
+  height: clamp(480px, 70vh, 640px);
+  max-height: calc(100vh - 140px);
   background: #fff;
-  transform-origin:bottom right ;
-  transition: all .1s ease;
-  overflow: hidden; /* ensure header/footer corners look clean */
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  display: flex;              /* header | body | footer column */
+  flex-direction: column;
+  overflow: hidden;           /* keep children inside rounded corners */
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
 }
 .container.show-chat .chatbot-popup{
   opacity: 1;
-  transition: opacity .3s ease;
-  animation: slideInUp .4s ease;
+  transform: translateY(0);
   pointer-events: auto;
 }
 .container.show-chat #chatbot-toggler{
-  transform: rotate(90deg);
+display: none;
 }
 #chatbot-toggler span:last-child,
 .container.show-chat #chatbot-toggler span:first-child{
@@ -617,6 +543,12 @@ position: absolute;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex: 0 0 auto;  
+}
+.chatbot-popup .chat-header button{
+  margin-left: auto;          /* pin to the right edge of header */
+  position: static;      
+  
 }
 .chat-header .header-info{
   display: flex;
@@ -653,16 +585,18 @@ position: absolute;
 
 /* Body (scrollable area) */
 .chat-body{
+  flex: 1 1 auto;                   /* take leftover height */
+  min-height: 0;                    /* REQUIRED so flex child can shrink */
+  overflow-y: auto;                 /* scroll history */
+  background: #fff;                 /* ensure white even if parent changes */
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px 16px;
-  height: 460px;
-  overflow-y: auto;
-  margin-bottom: 82px; /* space for absolute footer */
-  background: #fff;
-  scrollbar-width: thin;
-  scrollbar-color: #DDD3F9 transparent; 
+
+  /* remove conflicting fixed heights from earlier rules */
+  height: auto !important;
+  max-height: none !important;
 }
 
 /* Each row */
@@ -712,11 +646,11 @@ position: absolute;
 
 /* Footer */
 .chat-footer{
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 14px;
-  background: #fff;
+   position: static;                 /* was absolute; blocks scrolling */
+  flex: 0 0 auto;
   border-top: 1px solid #eee;
+  background: #fff;
+  padding: 14px;
 }
 .chat-footer .chat-form{
   display: flex;
@@ -740,6 +674,7 @@ position: absolute;
   background: transparent;
   padding: 0 10px;
   font-size: .95rem;
+  color: black;
 }
 .chat-form button{
   height: 36px;
@@ -765,4 +700,19 @@ position: absolute;
 .chat-body::-webkit-scrollbar-thumb{
   background: #e4e1ff;
   border-radius: 10px;
+}
+@media (max-width: 1200px){
+  .container{ right: 16px; width: 380px; }
+}
+@media (max-width: 900px){
+  .container{
+    top: 88px;
+    right: 12px;
+    left: 12px;               /* center on small screens */
+    width: auto;
+  }
+  .chatbot-popup{
+    height: clamp(420px, 66vh, 620px);
+    max-height: calc(100vh - 120px);
+  }
 }

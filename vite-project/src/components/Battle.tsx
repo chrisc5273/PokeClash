@@ -1,7 +1,6 @@
 // src/components/Battle.tsx
 import React, { useMemo, useState } from "react";
 import { usePokemonInfo } from "../hooks/usePokemonInfo";
-import { useAbilityDetails } from "../hooks/useAbility";
 
 // --- Types ---------------------------------------------------------------
 type DamageCategory = "physical" | "special";
@@ -300,10 +299,6 @@ export default function Battle() {
     [R.pokemon, R.matchups, R.abilities]
   );
 
-  // Ability details: one hook per side (same way as left, duplicated)
-  const leftAD  = useAbilityDetails(L.abilityUrlByName);
-  const rightAD = useAbilityDetails(R.abilityUrlByName);
-
   const [state, setState] = useState<{
     left: BattleMon | null;
     right: BattleMon | null;
@@ -421,129 +416,52 @@ export default function Battle() {
     doMove(who, move);
   };
 
+  // --- ARENA UI ----------------------------------------------------------
   return (
-    <div className="battleRoot">
-      <Side
-        mon={LMon!}
-        side="left"
-        matchups={L.matchups!}
-        abilityNames={L.abilities}
-        onOpenAbility={(n) => leftAD.openAbilityModal(n.toLowerCase())}
-      />
+    <div className="arenaRoot">
+      {/* HUD (top corners) */}
+      <div className="hud hudLeft">
+        <div className="hudName">{LMon!.name}</div>
+        <HPBar hp={LMon!.hp} max={LMon!.maxHP} status={LMon!.status} />
+      </div>
+      <div className="hud hudRight">
+        <div className="hudName">{RMon!.name}</div>
+        <HPBar hp={RMon!.hp} max={RMon!.maxHP} status={RMon!.status} />
+      </div>
 
-      <div className="battleCenterCol">
-        <div className="battleToolbar">
-          <div className="turnLabel">Turn: {turn === "left" ? LMon!.name : RMon!.name}</div>
-          <button onClick={reroll}>Random Battle</button>
-        </div>
+      {/* Stage (sprites near bottom, facing each other) */}
+      <div className="spriteStage">
+        <img src={LMon!.sprite} alt={LMon!.name} className="stageSprite left" />
+        <img src={RMon!.sprite} alt={RMon!.name} className="stageSprite right" />
+      </div>
 
-        {winner ? (
-          <div className="winnerText">Winner: {winner === "left" ? LMon!.name : RMon!.name}</div>
-        ) : (
-          <div className="movesRow">
+      {/* Log just above command bar */}
+      <div className="battleLog minimal">
+        {log.map((line, idx) => (
+          <div key={idx}>• {line}</div>
+        ))}
+      </div>
+
+      {/* Command bar (bottom center) */}
+      <div className="commandBar">
+        <div className="turnBadge">Turn: {turn === "left" ? LMon!.name : RMon!.name}</div>
+
+        {!winner ? (
+          <div className="movesSimple">
             {(turn === "left" ? LMon! : RMon!).moves.map((m, i) => (
-              <button key={i} onClick={takeTurn(turn, i)} className="moveBtn">
-                <div className="moveTitle">{m.name}</div>
-                <div className="moveMeta">Type: {m.type} • Pow: {m.power} • {m.category}</div>
-                {m.inflict ? (
-                  <div className="moveInflict">
-                    Chance to inflict {m.inflict.status} ({Math.round(m.inflict.chance * 100)}%)
-                  </div>
-                ) : null}
+              <button key={i} onClick={takeTurn(turn, i)} className="cmdBtn">
+                <div className="cmdTitle">{m.name}</div>
+                <div className="cmdMeta">
+                  {m.type} • {m.power} • {m.category}
+                </div>
               </button>
             ))}
           </div>
+        ) : (
+          <div className="winnerBadge">{winner === "left" ? LMon!.name : RMon!.name} wins!</div>
         )}
 
-        <div className="battleLog">
-          {log.map((line, idx) => (
-            <div key={idx}>• {line}</div>
-          ))}
-        </div>
-      </div>
-
-      <Side
-        mon={RMon!}
-        side="right"
-        matchups={R.matchups!}
-        abilityNames={R.abilities}
-        onOpenAbility={(n) => rightAD.openAbilityModal(n.toLowerCase())}
-      />
-
-      {/* Left ability modal */}
-      <AbilityModal
-        title={leftAD.openAbility}
-        loading={leftAD.loadingAbility}
-        details={leftAD.openAbility ? leftAD.abilityCache[leftAD.openAbility] : undefined}
-        onClose={leftAD.closeAbilityModal}
-      />
-
-      {/* Right ability modal */}
-      <AbilityModal
-        title={rightAD.openAbility}
-        loading={rightAD.loadingAbility}
-        details={rightAD.openAbility ? rightAD.abilityCache[rightAD.openAbility] : undefined}
-        onClose={rightAD.closeAbilityModal}
-      />
-    </div>
-  );
-}
-
-function Side({
-  mon,
-  side,
-  matchups,
-  abilityNames,
-  onOpenAbility,
-}: {
-  mon: BattleMon;
-  side: "left" | "right";
-  matchups: { types: string[]; weaknesses: string[]; resistances: string[]; immunities: string[] };
-  abilityNames: string[];
-  onOpenAbility: (name: string) => void;
-}) {
-  return (
-    <div className="battleSide">
-      <div className="sideHeader">
-        <img src={mon.sprite} alt={mon.name} className="sprite" />
-        <div>
-          <div className="monName">{mon.name}</div>
-          <div className="typeRow">
-            {mon.types.map((t) => (
-              <span key={t} className="typePill">
-                {t}
-              </span>
-            ))}
-          </div>
-          <HPBar hp={mon.hp} max={mon.maxHP} status={mon.status} />
-        </div>
-      </div>
-
-      <div className="kvRow">
-        <b>ATK</b> {mon.attack} • <b>DEF</b> {mon.defense} • <b>SpA</b> {mon.spAttack} •{" "}
-        <b>SpD</b> {mon.spDefense} • <b>SPE</b> {mon.speed}
-      </div>
-
-      <div className="abilitiesSection">
-        <div className="abilitiesTitle">Abilities</div>
-        <div className="abilitiesRow">
-          {abilityNames.map((a) => (
-            <button
-              key={a}
-              className="abilityChip"
-              onClick={() => onOpenAbility(a.toLowerCase())}
-            >
-              {a}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="matchupsText">
-        <b>Matchups vs incoming attacks:</b>
-        <div>Weak: {matchups.weaknesses.join(", ") || "—"}</div>
-        <div>Resist: {matchups.resistances.join(", ") || "—"}</div>
-        <div>Immune: {matchups.immunities.join(", ") || "—"}</div>
+        <button className="randomBtn" onClick={reroll}>Random Battle</button>
       </div>
     </div>
   );
@@ -558,47 +476,6 @@ function HPBar({ hp, max, status }: { hp: number; max: number; status: Status })
   return (
     <div className={`hpBar ${outlineClass}`}>
       <div className={`hpFill hpFill--${tone}`} style={{ ["--hpPct" as any]: `${pct}%` }} />
-    </div>
-  );
-}
-
-/** Small, reusable modal so we can render one per side without duplicating a bunch of JSX */
-function AbilityModal({
-  title,
-  loading,
-  error,
-  details,
-  onClose,
-}: {
-  title: string | null;
-  loading: boolean;
-  error?: string;
-  details?: { flavor?: string; shortEffect?: string };
-  onClose: () => void;
-}) {
-  if (!title) return null;
-  return (
-    <div className="modalBackdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modalHeader">
-          <h3 className="modalTitle">{title}</h3>
-          <button onClick={onClose}>Close</button>
-        </div>
-        {loading ? (
-          <div>Loading ability...</div>
-        ) : error ? (
-          <div className="errorText">{error}</div>
-        ) : details ? (
-          <>
-            {details.flavor && <p className="abilityFlavor">{details.flavor}</p>}
-            {details.shortEffect && (
-              <p className="abilityShortEffect">{details.shortEffect}</p>
-            )}
-          </>
-        ) : (
-          <div>No details cached.</div>
-        )}
-      </div>
     </div>
   );
 }

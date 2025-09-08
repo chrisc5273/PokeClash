@@ -39,17 +39,17 @@ function PokemonCard() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents }),  // <-- send the new array
     };
-    
-    try{
+
+    try {
       const response = await fetch(import.meta.env.VITE_API_URL, requestOptions);
       const data = await response.json();
       console.log("API response data:", data);
       // Extract the text from the first part of the first candidate and clean it up
       const apiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text.replace(/\*\*(.*?)\*\*/g, "$1") || "Sorry, I couldn't generate a response.";
       updateHistory(apiResponseText);
-    }catch(err: unknown){
-        const msg = err instanceof Error ? err.message : String(err);
-    updateHistory(msg, true); // ✅ now type-safe
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      updateHistory(msg, true); // ✅ now type-safe
     }
   };
 
@@ -87,6 +87,8 @@ function PokemonCard() {
   return (
     <>
       {/* 3D flip wrapper */}
+            <h2>Use the AI Chatbox to ask questions about the pokemon</h2>
+
       <div
         className={`card3d ${flipped ? "flipped" : ""}`}
         onClick={toggleFlip}
@@ -362,8 +364,8 @@ function PokemonCard() {
           back to list
         </button>
       </div>
-      <div className= {`container ${showChatbot ? 'show-chat' : ''}` } >
-        <button onClick = {() => setShowChatbot(prev => !prev)} id = "chatbot-toggler">
+      <div className={`container ${showChatbot ? 'show-chat' : ''}`} >
+        <button onClick={() => setShowChatbot(prev => !prev)} id="chatbot-toggler">
           <span className="material-symbols-rounded">C</span>
           <span className="material-symbols-rounded">close</span>
         </button>
@@ -373,10 +375,10 @@ function PokemonCard() {
               <ChatbotIcon />
               <h2 className="logo-text">Chatbot</h2>
             </div>
-            <button onClick = {() => setShowChatbot(prev => !prev)} className="material-symbols-rounded" aria-label="Collapse">▾</button>
+            <button onClick={() => setShowChatbot(prev => !prev)} className="material-symbols-rounded" style={{display:"flex", marginRight: '5px', justifyContent: 'center', alignItems: 'center'}} aria-label="Collapse">Close</button>
           </div>
 
-          <div ref = {chatBodyRef} className="chat-body">
+          <div ref={chatBodyRef} className="chat-body">
             <div className="message bot-message">
               <ChatbotIcon />
               <p className="message-text">Hey there 👋\nHow can I help you today?</p>
@@ -392,6 +394,7 @@ function PokemonCard() {
           </div>
         </div>
       </div>
+      
     </>
   );
 }
