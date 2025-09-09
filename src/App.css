@@ -1,0 +1,718 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+body {
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: fit-content;
+  display: flex;
+  justify-content: center;
+
+  background: #151414;
+  color: #fff;
+  z-index: 1000;
+}
+
+.mainMenuContainer {
+  display: flex;
+  height: 350px;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  gap: 40px;
+  background: transparent;
+  border: solid 5px rgb(0, 0, 0);
+  border-radius: 15px;
+  box-shadow: -3px 10px 20px 10px rgba(0, 0, 0, 0.3);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+.mainMenuContainer h3{
+  background: black;
+  width: 100%;
+  height: 50px;
+  margin: 0 0 15px 0;
+  padding-top:10px;
+}
+.menuButton {
+  width: 150px;
+  height: 45px;
+  background-color: rgb(8, 7, 6);
+}
+
+.menuButton:hover {
+  color: red;
+  cursor: pointer;
+}
+
+.userText {
+  color: rgb(252, 251, 251);
+  width: 30vh;
+  text-align: center;
+
+  height: 4vh;
+  font-size: 18px;
+  border-radius: 15px;
+}
+
+.userNameForm {
+  box-shadow: -3px 10px 20px 10px rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  height: 300px;
+  width: 300px;
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
+  align-items: center;
+  background: rgb(0, 0, 0);
+}
+
+/*This is the container for the viewPokemon component that holds all the pokemon and their stats*/
+.pokemons {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  background-color: rgb(164, 120, 120);
+  column-gap: 4px;
+}
+
+.pokemonCard {
+  border: solid 4px rgb(0, 0, 0);
+  background-color: orange;
+  border-radius: 8px;
+  width: 10rem;
+  height: 12rem;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+
+}
+
+.pokemonCard:hover {
+  animation: lightning 1.5s infinite;
+  z-index: 10;
+}
+
+.pokemonDetailCard {
+  background-image: url(./images/background-image-poke.jpg);
+  background-size: contain;
+  width: 400px;
+  padding: 2rem;
+  border-radius: 10px;
+  /* allow corners to overflow */
+  height: 80vh;
+  z-index: 1;
+}
+
+/* Corner boxes outside the card */
+.corner {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: linear-gradient(rgb(255, 136, 0), yellow);
+  box-shadow: 0 0 0 2px black;
+  /* border effect */
+  z-index: 10;
+  transform: rotate(45deg);
+  border-radius: 15px;
+}
+
+/* Position each one just outside */
+.top-left {
+  top: -5px;
+  left: -1px;
+}
+
+.top-right {
+  top: -5px;
+  right: -1px;
+}
+
+.bottom-left {
+  bottom: -5px;
+  left: -1px;
+}
+
+.bottom-right {
+  bottom: -5px;
+  right: -1px;
+}
+
+
+.pokeImage {
+  position: relative;
+  background-color: hsl(39, 95%, 68%);
+  border: double black 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: 200px;
+ 
+  border-radius: 5px;
+  margin: 25px auto 20px auto;
+  overflow: visible;
+
+}
+
+
+
+.section1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  color: white;
+  background-color: hsl(39, 95%, 68%);
+  width: auto;
+  max-height: 200px;
+  border: 2px solid white;
+  border-radius: 10px;
+  text-align: left;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 1rem;
+
+}
+
+.abilities {
+  margin: -2rem 0 0 3rem;
+}
+
+.abilities ul li:not(:last-child) {
+  margin-top: -.5rem;
+  margin-bottom: 17px;
+}
+
+
+@keyframes lightning {
+
+  0%,
+  50%,
+  100% {
+    box-shadow: 0 0 5px red;
+    border: double red 3px;
+    transform: scale(1.15);
+  }
+
+  25% {
+    box-shadow: 0 0 15px red;
+
+  }
+
+  75% {
+    box-shadow: 0 0 15px red, 0 0 50px red;
+
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**change the class name below later*/
+.submit {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background-color: #ff5b5b;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.submit:hover {
+  background-color: #ff7373;
+}
+
+/* 3D flip */
+.card3d {
+  display: inline-block;
+  perspective: 1200px;
+}
+
+.card3d-inner {
+  position: relative;
+  width: 400px;
+  /* match .pokemonDetailCard width */
+  height: 90vh;
+  /* match .pokemonDetailCard height */
+  transform-style: preserve-3d;
+  transition: transform 600ms ease;
+}
+
+.card3d.flipped .card3d-inner {
+  transform: rotateY(180deg);
+}
+
+/* Faces */
+.card3d-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+}
+
+.card3d-face.front {}
+
+.card3d-face.back {
+  transform: rotateY(180deg);
+}
+
+/* Back face styling */
+.cardBack {
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.95), rgba(20, 20, 24, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 10px;
+  padding: 2rem;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.backGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.backGrid h4 {
+  margin: 0 0 6px;
+  text-decoration: underline;
+}
+
+.backGrid p {
+  margin: 0;
+}
+
+
+
+/* Minimal Arena Layout */
+:root{
+  --text:#fff;
+  --dim:#d9dbe8;
+  --panel: rgba(22,22,30,.7);
+  --stroke: rgba(255,255,255,.18);
+  --shadow: 0 18px 40px rgba(0,0,0,.35);
+  --green:#4ade80; --yellow:#facc15; --red:#fb7185;
+}
+.arenaRoot{
+  overflow: visible;             
+  padding-top: 72px;             
+  min-height: calc(100vh - 72px);
+}
+
+/* HUD (top corners) */
+.hud{
+  position: fixed;
+  top: 14px;
+  width: min(360px, 42vw);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  z-index: 7;
+}
+.hudLeft{ left: 14px; }
+.hudRight{ right: 14px; text-align: right; }
+.hudName{
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+
+/* HP Bar styling */
+.hpBar{ width: 100%; height: 14px; background:#121422; border-radius:999px; overflow:hidden; border:1px solid var(--stroke); }
+.hpBar--status{ box-shadow: 0 0 0 2px rgba(255,255,255,.25), 0 0 22px rgba(255,255,255,.25); }
+.hpFill{ height:100%; width:var(--hpPct,100%); transition: width .25s ease; background: linear-gradient(90deg,var(--green),#22c55e 40%,#16a34a 80%); }
+.hpFill--yellow{ background: linear-gradient(90deg,var(--yellow),#eab308 40%,#ca8a04 80%); }
+.hpFill--red{ background: linear-gradient(90deg,var(--red),#ef4444 40%,#dc2626 80%); }
+
+/* Stage (sprites at bottom facing each other) */
+.spriteStage{
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 180px;           
+  height: clamp(220px, 40vh, 420px);
+  pointer-events: none;
+  z-index: 2;
+}
+.stageSprite{
+  position: absolute;
+  bottom: 0;
+  display: block;
+  pointer-events: none;
+  width: clamp(140px, 18vw, 260px);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.5));
+}
+.stageSprite.left{ left: 8%; transform: scaleX(1); }
+.stageSprite.right{ right: 8%; transform: scaleX(-1); } 
+
+/* Log (compact, above command bar) */
+.battleLog.minimal{
+  position: fixed;
+  left: 50%; transform: translateX(-50%);
+  bottom: 540px;                        
+  width: 400px;
+  height: 140px;                        
+  overflow: auto;
+  background: #0b0e18;               
+  color: #e6f1ff;                      
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+  z-index: 6;                           /* over sprites & command bar */
+}
+.battleLog.minimal > div + div{
+  border-top: 1px dotted rgba(255,255,255,.06);
+  margin-top: 4px; padding-top: 4px;
+}
+
+/* Command bar (bottom center) */
+.commandBar{
+  position: fixed;
+  z-index: 5;
+  left: 50%; transform: translateX(-50%);
+  bottom: 16px;
+  width:300px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.turnBadge{
+  justify-self: center;
+  font-weight: 800;
+  background: #ffe27a;
+  color: #1d1500;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.movesSimple{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); /* auto-wrap */
+  gap: 8px 10px;
+  justify-items: stretch;
+}
+.cmdBtn{
+  padding: 8px 10px;          /* smaller */
+  border-radius: 999px;       /* pill shape */
+  border: 1px solid #ffffff22;
+  background: #23263a;
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;         /* center label */
+  font-weight: 800;
+  line-height: 1;
+  transition: filter .15s ease, transform .08s ease;
+}
+.cmdBtn:hover{ filter: brightness(1.08); }
+.cmdBtn:active{ transform: translateY(1px); }
+
+/* show just the name; hide extra metadata without TS changes */
+.cmdTitle{ margin: 0; font-size: 13px; text-transform: none; }
+.cmdMeta{ display: none; }
+.randomBtn{
+  justify-self: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ffffff26;
+  background: #1c1f33;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Utilities */
+.pad16{ padding:16px; }
+.mt8{ margin-top:8px; }
+.errorText{ color:#ff5c5c; }
+
+/* Responsive */
+@media (max-width: 900px){
+  .hud{ width: min(300px, 48vw); }
+  .movesSimple{ grid-template-columns: 1fr; }
+  .spriteStage{ bottom: 190px; }
+}
+
+/* Container (optional, just centers the card on the page) */
+.container{
+  position: fixed;
+  top: 96px;                  /* below your fixed site header */
+  right: 24px;
+  width: 420px;               /* sidebar width */
+  z-index: 1100;
+  pointer-events: auto;       /* so clicks pass through when hidden */
+}
+.container .chatbot-popup{ pointer-events: auto; }
+.chat-body .message.error .message-text{
+  color: red;
+}
+#chatbot-toggler{
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #6c49ff;
+  color: #fff;
+  border: none;
+  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 1200;
+}
+#chatbot-toggler span{
+  position: absolute;
+  color: wheat;
+}
+/* Card */
+.chatbot-popup{
+  position: relative;
+  width: 100%;
+  /* fixed, responsive height so it never grows into the page */
+  height: clamp(480px, 70vh, 640px);
+  max-height: calc(100vh - 140px);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  display: flex;              /* header | body | footer column */
+  flex-direction: column;
+  overflow: hidden;           /* keep children inside rounded corners */
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+.container.show-chat .chatbot-popup{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.container.show-chat #chatbot-toggler{
+display: none;
+}
+#chatbot-toggler span:last-child,
+.container.show-chat #chatbot-toggler span:first-child{
+  opacity: 0;
+}
+.container.show-chat #chatbot-toggler span:last-child{
+  opacity: 1;
+}
+/* Header */
+.chatbot-popup .chat-header{
+  background: #6c49ff;            /* purple like your screenshot */
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;  
+}
+.chatbot-popup .chat-header button{
+  margin-left: auto;          /* pin to the right edge of header */
+  position: static;      
+  
+}
+.chat-header .header-info{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-info svg{
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  fill: #fff;
+  flex-shrink: 0;
+}
+.header-info .logo-text{
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+.chat-header button{
+  background: transparent;
+  border: none;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.chat-header button:hover{
+  background-color: rgba(255,255,255,.18);
+}
+
+/* Body (scrollable area) */
+.chat-body{
+  flex: 1 1 auto;                   /* take leftover height */
+  min-height: 0;                    /* REQUIRED so flex child can shrink */
+  overflow-y: auto;                 /* scroll history */
+  background: #fff;                 /* ensure white even if parent changes */
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  /* remove conflicting fixed heights from earlier rules */
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* Each row */
+.chat-body .message{
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Bot (left) */
+.chat-body .bot-message svg{
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #6c49ff;
+  fill: #fff;
+  flex-shrink: 0;
+}
+.chat-body .message .message-text{
+  padding: 10px 14px;
+  max-width: 75%;
+  white-space: pre-line;
+  line-height: 1.35;
+  font-size: .95rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04);
+}
+.chat-body .bot-message .message-text{
+  background: #f0ecff;              /* pale purple bubble */
+  color: #2b2358;
+  border-radius: 12px 12px 12px 4px; /* small tail on the LEFT */
+}
+
+/* User (right) */
+.chat-body .user-message{
+  justify-content: flex-end;         /* push bubble to the right */
+}
+.chat-body .user-message svg{
+  display: none;                     /* screenshot has no user avatar */
+}
+.chat-body .user-message .message-text{
+  background: #6c49ff;               /* solid purple bubble */
+  color: #fff;
+  margin-left: auto;                 /* keep it right-aligned */
+  border-radius: 12px 12px 4px 12px; /* small tail on the RIGHT */
+}
+
+/* Footer */
+.chat-footer{
+   position: static;                 /* was absolute; blocks scrolling */
+  flex: 0 0 auto;
+  border-top: 1px solid #eee;
+  background: #fff;
+  padding: 14px;
+}
+.chat-footer .chat-form{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #e6e6ef;
+  border-radius: 999px;
+  padding: 6px 6px 6px 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.06);
+}
+.chat-footer .chat-form:focus-within{
+  border-color: #6c49ff;
+  box-shadow: 0 0 0 3px rgba(108,73,255,.15);
+}
+.chat-form .message-input{
+  flex: 1;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 10px;
+  font-size: .95rem;
+  color: black;
+}
+.chat-form button{
+  height: 36px;
+  width: 36px;
+  border: none;
+  outline: none;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6c49ff;
+  color: #fff;
+  transition: .2s ease;
+}
+.chat-form button:hover{
+  background: #785aff;
+}
+
+/* Nice scrollbar for chat */
+.chat-body::-webkit-scrollbar{ width: 8px; }
+.chat-body::-webkit-scrollbar-thumb{
+  background: #e4e1ff;
+  border-radius: 10px;
+}
+@media (max-width: 1200px){
+  .container{ right: 16px; width: 380px; }
+}
+@media (max-width: 900px){
+  .container{
+    top: 88px;
+    right: 12px;
+    left: 12px;               /* center on small screens */
+    width: auto;
+  }
+  .chatbot-popup{
+    height: clamp(420px, 66vh, 620px);
+    max-height: calc(100vh - 120px);
+  }
+}
